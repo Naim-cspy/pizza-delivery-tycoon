@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Delivery Tycoon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🍕 Pizza Delivery Tycoon 🍕</h1>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-label">Money:</span>
+                    <span class="stat-value" id="money">$0.00</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Orders:</span>
+                    <span class="stat-value" id="order-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Fleet:</span>
+                    <span class="stat-value" id="fleet-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Staff:</span>
+                    <span class="stat-value" id="staff-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="orders">📦 Orders</button>
+            <button class="tab-btn" data-tab="fleet">🚗 Fleet</button>
+            <button class="tab-btn" data-tab="team">👥 Team</button>
+            <button class="tab-btn" data-tab="stats">📊 Stats</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+        </nav>
+
+        <!-- Content Tabs -->
+        <main class="content">
+            <!-- ORDERS TAB -->
+            <section id="orders" class="tab-content active">
+                <h2>Create New Order</h2>
+                <div class="form-section">
+                    <label>Pizza Type:</label>
+                    <select id="pizza-type">
+                        <option value="">Loading...</option>
+                    </select>
+
+                    <label>Quantity:</label>
+                    <input type="number" id="quantity" min="1" max="100" value="1">
+
+                    <label>Size:</label>
+                    <select id="pizza-size">
+                        <option value="">Loading...</option>
+                    </select>
+
+                    <label>Sauce:</label>
+                    <select id="pizza-sauce">
+                        <option value="">Loading...</option>
+                    </select>
+
+                    <button class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+                </div>
+
+                <h2>Pending Orders</h2>
+                <div class="orders-list" id="orders-list">
+                    <p class="placeholder">No orders yet</p>
+                </div>
+
+                <h2>Order History</h2>
+                <div class="orders-history" id="orders-history">
+                    <p class="placeholder">No completed orders yet</p>
+                </div>
+            </section>
+
+            <!-- FLEET TAB -->
+            <section id="fleet" class="tab-content">
+                <h2>Vehicle Fleet</h2>
+                <div class="form-section">
+                    <p class="info">Purchase vehicles to expand your delivery fleet</p>
+                    <div class="vehicles-grid" id="vehicles-grid">
+                        <!-- Vehicles will be loaded here -->
+                    </div>
+                </div>
+
+                <h2>Current Fleet</h2>
+                <div class="fleet-list" id="fleet-list">
+                    <p class="placeholder">No vehicles purchased yet</p>
+                </div>
+            </section>
+
+            <!-- TEAM TAB -->
+            <section id="team" class="tab-content">
+                <h2>Hire Employees</h2>
+                <div class="form-section">
+                    <p class="info">Hire experienced delivery drivers to handle more orders</p>
+                    <div class="employees-grid" id="employees-grid">
+                        <!-- Employees will be loaded here -->
+                    </div>
+                </div>
+
+                <h2>Current Team</h2>
+                <div class="team-list" id="team-list">
+                    <p class="placeholder">No employees hired yet</p>
+                </div>
+
+                <div class="team-stats">
+                    <p>Total Salary (per hour): <span id="total-salary">$0.00</span></p>
+                </div>
+            </section>
+
+            <!-- STATS TAB -->
+            <section id="stats" class="tab-content">
+                <h2>Game Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Money</h3>
+                        <p id="stat-money" class="stat-big">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Orders Completed</h3>
+                        <p id="stat-orders-completed" class="stat-big">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="stat-revenue" class="stat-big">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Orders</h3>
+                        <p id="stat-pending" class="stat-big">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Employees</h3>
+                        <p id="stat-employees" class="stat-big">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Vehicles</h3>
+                        <p id="stat-vehicles" class="stat-big">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS TAB -->
+            <section id="settings" class="tab-content">
+                <h2>Game Settings</h2>
+                <div class="form-section">
+                    <button class="btn btn-danger" onclick="resetGame()">Reset Game</button>
+                    <p class="info">Warning: This will reset all progress!</p>
+                </div>
+
+                <h2>About</h2>
+                <div class="info-box">
+                    <p><strong>Pizza Delivery Tycoon</strong></p>
+                    <p>Build your pizza delivery empire! Hire staff, purchase vehicles, and manage orders.</p>
+                    <p>• Create pizza orders with different sizes and sauces</p>
+                    <p>• Purchase delivery vehicles to complete orders faster</p>
+                    <p>• Hire employees to manage your growing business</p>
+                    <p>• Track your revenue and business statistics</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

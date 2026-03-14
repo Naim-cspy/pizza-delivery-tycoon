@@ -1,0 +1,58 @@
+{
+    "pizza": [
+        {
+            "name": "Margherita",
+            "ingredients": ["tomato sauce", "mozzarella", "basil"],
+            "price": 8.99,
+            "quantity": 10
+        },
+        {
+            "name": "Pepperoni",
+            "ingredients": ["tomato sauce", "mozzarella", "pepperoni"],
+            "price": 9.99,
+            "quantity": 15
+        },
+        {
+            "name": "Vegetarian",
+            "ingredients": ["tomato sauce", "mozzarella", "bell peppers", "olives", "onions"],
+            "price": 10.99,
+            "quantity": 5
+        }
+    ],
+
+    "sauces": [
+        {
+            "name": "Tomato Sauce",
+            "price": 0.99,
+            "quantity": 50
+        },
+        {
+            "name": "Pesto Sauce",
+            "price": 1.49,
+            "quantity": 30
+        }
+    ],
+
+    "sizes": [
+        {
+            "name": "Small",
+            "price_multiplier": 1.0
+        },
+        {
+            "name": "Medium",
+            "price_multiplier": 1.5
+        },
+        {
+            "name": "Large",
+            "price_multiplier": 2.0
+        },
+        {
+            "name": "Extra Large",
+            "price_multiplier": 2.5
+        },
+        {
+            "name": "Family Size",
+            "price_multiplier": 3.0
+        }
+    ]
+}
